@@ -5,7 +5,7 @@
 # Default: current ansible connection user
 # Possible values: "*", "LINUX_USERS"
 ohmyzsh_users:
-- "{{ ansible_user_id }}"
+  - "{{ ansible_user_id }}"
 
 # URL of the Oh My Zsh Git repository
 # Override to use a mirror or enterprise fork (e.g., air-gapped environments)
