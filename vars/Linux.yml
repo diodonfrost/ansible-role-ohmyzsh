@@ -7,4 +7,4 @@ _default_package_requirements:
   - git
   - zsh
 
-_zsh_bin_path: /usr/bin/zsh
+_zsh_bin_path: /bin/zsh

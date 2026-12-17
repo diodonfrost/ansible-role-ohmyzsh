@@ -15,7 +15,7 @@
     - name: Verify | zsh shell should be used
       ansible.builtin.user:
         name: "{{ item }}"
-        shell: /usr/bin/zsh
+        shell: /bin/zsh
       register: ohmyzsh_shell
       loop:
         - root
