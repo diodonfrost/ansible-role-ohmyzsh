@@ -3,7 +3,6 @@
 
 # Install ohmyzsh for the defined users.
 # Default: current ansible connection user
-# Possible values: "*", "LINUX_USERS"
 ohmyzsh_users:
   - "{{ ansible_facts['user_id'] }}"
 
