@@ -25,7 +25,7 @@
     dest: "{{ item['home'] }}/.oh-my-zsh"
     depth: 1
     update: "{{ ohmyzsh_update }}"
-  notify: Configure .zshrc
+  register: ohmyzsh_git_register
   loop: "{{ ohmyzsh_users_information }}"
 
 - name: Setup user permission on Git repository
@@ -37,5 +37,14 @@
     state: directory
   loop: "{{ ohmyzsh_users_information }}"
 
-- name: Setup | Flush handler
-  ansible.builtin.meta: flush_handlers
+- name: Setup | Configure .zshrc
+  ansible.builtin.copy:
+    src: "{{ item['item']['home'] }}/.oh-my-zsh/templates/zshrc.zsh-template"
+    dest: "{{ item['item']['home'] }}/.zshrc"
+    owner: "{{ item['item']['name'] }}"
+    group: "{{ item['item']['group'] }}"
+    mode: '0644'
+    remote_src: true
+    backup: true
+  loop: "{{ ohmyzsh_git_register.results }}"
+  when: item['before'] is none
