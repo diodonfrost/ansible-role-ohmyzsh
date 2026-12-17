@@ -7,7 +7,7 @@ This role provide a compliance for install ohmyzsh on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.10. Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.ohmyzsh` to install the role on your system.
 
 Supported platforms:
@@ -133,22 +133,22 @@ To develop or test you'll need to have installed the following:
 
 ```shell
 # Test ansible role with debian-12
-image=debian:12 molecule test
+image=ansible-debian:12 molecule test
 
 # Test ansible role with ubuntu-24.04
-image=ubuntu:24.04 molecule test
+image=ansible-ubuntu:24.04 molecule test
 
 # Test ansible role with alpine-latest
-image=alpine:latest molecule test
+image=ansible-alpine:latest molecule test
 
 # Create debian-12 instance
-image=debian:12 molecule create
+image=ansible-debian:12 molecule create
 
 # Apply role on debian-12 instance
-image=debian:12 molecule converge
+image=ansible-debian:12 molecule converge
 
 # Launch tests on debian-12 instance
-image=debian:12 molecule verify
+image=ansible-debian:12 molecule verify
 ```
 
 ### Testing with Vagrant and Libvirt
