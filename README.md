@@ -65,7 +65,7 @@ This role has multiple variables. The defaults for all these variables are the f
 # Install ohmyzsh for the defined users.
 # Default: current ansible connection user
 ohmyzsh_users:
-  - "{{ ansible_user_id }}"
+  - "{{ ansible_facts['user_id'] }}"
 
 # URL of the Oh My Zsh Git repository
 # Override to use a mirror or enterprise fork (e.g., air-gapped environments)
